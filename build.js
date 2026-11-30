@@ -229,6 +229,7 @@ const minifyJs = (js) => js
 
 writeFileSync("dist/styles.css", minifyCss(read("styles.css")));
 writeFileSync("dist/main.js", minifyJs(read("main.js")));
+writeFileSync("dist/nav.js", minifyJs(read("nav.js")));
 
 // Static files copied as-is (api/ is served untouched).
 copyFileSync("CNAME", "dist/CNAME");
