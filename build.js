@@ -5,7 +5,9 @@ import { join, dirname, extname, basename } from "path";
 import sharp from "sharp";
 
 // Display order used in the language selector.
-const LANGS = ["en", "zh", "de", "fr", "vi", "pt", "es", "ja"];
+const LANGS = ["en", "zh", "de", "fr", "vi", "pt", "es", "ja", "ar"];
+// Right-to-left languages get dir="rtl" on <html>; everything else stays LTR.
+const RTL = new Set(["ar"]);
 const PAGES = ["index", "hub", "verse", "lab", "montgomery", "donate", "blog", "merch"];
 const SITE = "https://boquila.org";
 
@@ -77,6 +79,7 @@ function pathVars(page, lang, depth) {
   const r = "../".repeat(depth);
   const vars = {
     lang,
+    dir: RTL.has(lang) ? "rtl" : "ltr",
     r,
     logoHref: depth >= 2 ? r : "./",
   };
@@ -108,6 +111,7 @@ function postPathVars(slug, lang) {
   const up = isEn ? "../../" : "../../../"; // to the site root
   const vars = {
     lang,
+    dir: RTL.has(lang) ? "rtl" : "ltr",
     r: up,
     logoHref: "../..",
   };

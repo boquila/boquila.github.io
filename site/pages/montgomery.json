@@ -190,5 +190,29 @@
     "task.all": "検出、セグメンテーション、分類",
     "status.stable": "安定版",
     "status.experimental": "実験的"
+  },
+  "ar": {
+    "title": "Montgomery - رؤية حاسوبية أصلية بلغة Rust",
+    "brand": "Montgomery",
+    "description": "Montgomery حزمة تجريبية أصلية بلغة Rust للتدريب عبر WGPU واستدلال الرؤية الحاسوبية على المعالجات المركزية والرسومية، دون الحاجة إلى Python أو PyTorch أو ONNX Runtime للاستدلال العادي.",
+    "keywords": "Montgomery, Rust, الرؤية الحاسوبية, تدريب الذكاء الاصطناعي, GPU, WGPU, كشف الأجسام, تجزئة الحالات, تصنيف الصور, YOLO, ONNX",
+    "hero.p": "كشف أجسام وتجزئة حالات وتصنيف صور أصلي بلغة Rust باستخدام Burn.",
+    "github": "اعرضه على GitHub &rarr;",
+    "demo": "شاهد العرض التوضيحي &rarr;",
+    "overview.title": "درّب الذكاء الاصطناعي وشغّله على عتادك",
+    "feat1": "استدلال رؤية حاسوبية أصلي على المعالج المركزي أو الرسومي",
+    "feat2": "تدريب عبر WGPU مع تحقق ونقاط حفظ قابلة للاستئناف",
+    "feat3": "كشف الأجسام وتجزئة الحالات وتصنيف الصور",
+    "feat4": "لا Python ولا PyTorch ولا CUDA، إنه يعمل ببساطة",
+    "terminal.alt": "أمثلة على أوامر Montgomery",
+    "models.title": "النماذج المدعومة",
+    "th.family": "عائلة النموذج",
+    "th.variants": "النسخ",
+    "th.tasks": "المهام",
+    "th.status": "الحالة",
+    "task.detect": "الكشف",
+    "task.all": "كشف وتجزئة وتصنيف",
+    "status.stable": "مستقر",
+    "status.experimental": "تجريبي"
   }
 }

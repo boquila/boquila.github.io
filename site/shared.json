@@ -94,5 +94,17 @@
     "footer.tagline": "自然人工智能",
     "footer.contact": "联系我们",
     "nav.more": "更多"
+  },
+  "ar": {
+    "nav.hub": "Hub",
+    "nav.verse": "Verse",
+    "nav.lab": "Lab",
+    "nav.montgomery": "Montgomery",
+    "nav.blog": "المدونة",
+    "nav.merch": "المتجر",
+    "nav.donate": "تبرع",
+    "footer.tagline": "ذكاء اصطناعي من أجل الطبيعة",
+    "footer.contact": "تواصل معنا",
+    "nav.more": "المزيد"
   }
 }

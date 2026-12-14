@@ -38,5 +38,10 @@
     "title": "BoquilaMerch",
     "hero.p": "私もBoquilaのTシャツが欲しい！",
     "form.p": "以下のフォームに入力してTシャツをご注文ください。"
+  },
+  "ar": {
+    "title": "BoquilaMerch",
+    "hero.p": "أريد قميص Boquila أيضًا!",
+    "form.p": "يرجى ملء النموذج أدناه لطلب قميصك."
   }
 }

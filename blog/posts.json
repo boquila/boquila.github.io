@@ -42,6 +42,11 @@
                 "title": "BoquilaHUB 推出 TUI",
                 "htmlTitle": "BoquilaHUB 推出 <span>TUI</span>",
                 "description": "BoquilaHUB 现已内置终端用户界面，可直接通过命令行运行 AI 模型。"
+            },
+            "ar": {
+                "title": "BoquilaHUB يحصل على واجهة طرفية",
+                "htmlTitle": "يحصل BoquilaHUB على <span>TUI</span>",
+                "description": "يتضمن BoquilaHUB الآن واجهة مستخدم طرفية لتشغيل نماذج الذكاء الاصطناعي مباشرة من سطر الأوامر."
             }
         }
     }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{lang}}">
+<html lang="{{lang}}" dir="{{dir}}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -62,7 +62,7 @@
                             </li>
                         </ul>
                     </div>
-                    <div class="terminal-card" aria-label="{{terminal.alt}}">
+                    <div class="terminal-card" dir="ltr" aria-label="{{terminal.alt}}">
                         <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
                         <code><span>$</span> montgomery train --architecture yolo26n --data dataset.yaml --epochs 100</code>
                         <code><span>$</span> montgomery predict --model best.bpk --source image.jpg --json</code>
