@@ -1,15 +1,19 @@
-    <!-- Speculation rules: Chromium prefetches a link's target when the
-         pointer hovers it (on mobile, once the link is visible) and
-         prerenders it after a 200ms hover on desktop or, on mobile, once
-         scrolling pauses near it, a couple of pages at a time, so clicks
-         land on an already-loaded page. Other browsers fall back to nav.js. -->
+    <!-- Prefetch Boquilaverse's HTML, but only start its 3D viewer on a visit. -->
     <script type="speculationrules">
         {
             "prefetch": [
                 { "where": { "href_matches": "/*" }, "eagerness": "eager" }
             ],
             "prerender": [
-                { "where": { "href_matches": "/*" }, "eagerness": "moderate" }
+                {
+                    "where": {
+                        "and": [
+                            { "href_matches": "/*" },
+                            { "not": { "href_matches": ["/verse", "/*/verse"] } }
+                        ]
+                    },
+                    "eagerness": "moderate"
+                }
             ]
         }
     </script>
