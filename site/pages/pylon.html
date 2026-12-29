@@ -22,10 +22,21 @@
     <main>
         <section class="hero">
             <div class="container">
-                <div class="hero-box">
-                    <h1 class="product-logo"><img src="{{r}}assets/logos/pylon.svg" alt="{{nav.pylon}}" width="139" height="44"></h1>
-                    <p>{{description}}</p>
-                    <a class="btn-link" href="{{r}}assets/pylon/Pylon.pdf" type="application/pdf" hreflang="en">{{guide}}</a>
+                <div class="hero-box product-overview-grid">
+                    <div>
+                        <h1 class="product-logo"><img src="{{r}}assets/logos/pylon.svg" alt="{{nav.pylon}}" width="139" height="44"></h1>
+                        <p>{{description}}</p>
+                        <a class="btn-link" href="{{r}}assets/pylon/Pylon.pdf" type="application/pdf" hreflang="en">{{guide}}</a>
+                    </div>
+                    <figure class="product-preview">
+                        <video controls playsinline preload="none" width="1080" height="1080"
+                               poster="{{r}}assets/pylon/assembly.webp" src="{{r}}assets/pylon/assembly.mp4"
+                               aria-labelledby="assembly-caption">
+                            <track kind="captions" src="{{r}}assets/pylon/assembly.{{lang}}.vtt" srclang="{{lang}}" default>
+                            <a href="{{r}}assets/pylon/assembly.mp4">{{video.title}}</a>
+                        </video>
+                        <figcaption id="assembly-caption">{{video.title}}</figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
