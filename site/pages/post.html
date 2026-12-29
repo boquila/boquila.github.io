@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{post.title}} - Boquila Blog</title>
+    <title>{{post.title}} - {{title}}</title>
     <meta name="description" content="{{post.description}}">
-    <meta name="keywords" content="{{post.keywords}}">
+    <meta name="keywords" content="{{keywords}}">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="{{post.ogUrl}}">
-    <meta property="og:title" content="{{post.title}} - Boquila Blog">
+    <meta property="og:title" content="{{post.title}} - {{title}}">
     <meta property="og:description" content="{{post.description}}">
-    <meta property="og:image" content="cover.jpg">
+    <meta property="og:image" content="{{post.ogImage}}">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="{{post.ogUrl}}">
-    <meta property="twitter:title" content="{{post.title}} - Boquila Blog">
+    <meta property="twitter:title" content="{{post.title}} - {{title}}">
     <meta property="twitter:description" content="{{post.description}}">
-    <meta property="twitter:image" content="cover.jpg">
+    <meta property="twitter:image" content="{{post.ogImage}}">
 
     <link href="{{r}}assets/favicon.png" rel="icon">
     <link rel="stylesheet" href="{{r}}styles.css">
@@ -31,8 +31,8 @@
 
     <section class="hero">
         <div class="container">
-            <div class="hero-box">
-                <time class="blog-post-date">{{post.dateFormatted}}</time>
+            <div class="hero-box blog-post-hero">
+                <time class="blog-post-date" datetime="{{post.date}}">{{post.dateFormatted}}</time>
                 <h1>{{post.htmlTitle}}</h1>
                 <p>{{post.description}}</p>
             </div>
@@ -41,12 +41,12 @@
 
     <section class="section" style="background-color: var(--color-white-gray);">
         <div class="container">
-            <div class="blog-article">
-                <img src="cover.jpg" alt="{{post.title}}" class="blog-article-cover">
+            <article class="blog-article">
+                {{post.cover}}
                 <div class="blog-article-body">
 {{post.body}}
                 </div>
-            </div>
+            </article>
         </div>
     </section>
 

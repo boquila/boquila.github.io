@@ -3,12 +3,13 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync, copyFileSync, existsSync } from "fs";
 import { join, dirname, extname, basename } from "path";
 import sharp from "sharp";
+import { articleHTML, coverPath, markdownPosts } from "./blog.js";
 
 // Display order used in the language selector.
 const LANGS = ["en", "zh", "de", "fr", "vi", "pt", "es", "ja", "ar"];
 // Right-to-left languages get dir="rtl" on <html>; everything else stays LTR.
 const RTL = new Set(["ar"]);
-const PAGES = ["index", "hub", "verse", "lab", "montgomery", "donate", "blog", "merch"];
+const PAGES = ["index", "hub", "verse", "lab", "montgomery", "pylon", "donate", "blog", "merch"];
 const SITE = "https://boquila.org";
 
 const read = (p) => readFileSync(p, "utf8");
@@ -62,8 +63,8 @@ function validateLocalizedDict(file, strings, errors) {
 function validatePostMetadata(posts, errors) {
   const required = ["title", "htmlTitle", "description"];
   for (const post of posts) {
-    for (const lang of LANGS.filter((lang) => lang !== "en")) {
-      const locale = post.i18n && post.i18n[lang];
+    for (const lang of LANGS) {
+      const locale = post.i18n[lang];
       if (!locale || typeof locale !== "object" || Array.isArray(locale)) {
         errors.push(`blog/posts.json [${post.slug}/${lang}] is missing or is not an object`);
         continue;
@@ -127,8 +128,12 @@ function postPathVars(slug, lang) {
 
 const shared = json("site/shared.json");
 const pageStringsByPage = new Map(PAGES.map((page) => [page, json(`site/pages/${page}.json`)]));
-const posts = json("blog/posts.json");
-const bodyStringsByPost = new Map(posts.map((post) => [post.slug, json(`blog/${post.slug}/body.json`)]));
+// Normalize legacy metadata so both formats use the same renderer and feed.
+const legacy = json("blog/posts.json").map(({ slug, date, thumbnail, i18n, ...en }) => ({
+  slug, date, cover: thumbnail?.replace(`blog/${slug}/`, ""), i18n: { ...i18n, en },
+}));
+const bodyStringsByPost = new Map(legacy.map((post) => [post.slug, json(`blog/${post.slug}/body.json`)]));
+const posts = [...legacy, ...markdownPosts(LANGS, legacy)].sort((a, b) => b.date.localeCompare(a.date));
 
 // Fail before touching dist: English fallback is resilience, not a substitute for localization.
 const localizationErrors = [];
@@ -144,11 +149,42 @@ if (localizationErrors.length) {
   throw new Error(`Localization validation failed:\n- ${localizationErrors.join("\n- ")}`);
 }
 
-rmSync("dist", { recursive: true, force: true });
-mkdirSync("dist", { recursive: true });
-
 const headerTpl = read("site/header.html");
 const footerTpl = read("site/footer.html");
+const postTpl = read("site/pages/post.html");
+const cardTpl = read("site/blog-card.html");
+
+// Resolve local media and render articles before replacing the previous build.
+for (const post of posts) {
+  const dir = `blog/${post.slug}`;
+  const strings = bodyStringsByPost.get(post.slug);
+  const template = strings && read(`${dir}/body.html`);
+  post.assets = new Set();
+  post.thumbnail = coverPath(post);
+  const cover = post.thumbnail ? `/${Bun.escapeHTML(post.thumbnail)}` : "";
+  post.pages = {};
+  for (const lang of LANGS) {
+    const locale = post.i18n[lang];
+    const body = strings ? render(template, dict(shared, strings, lang)) : locale.body;
+    const date = new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(new Date(post.date + "T00:00:00"));
+    post.pages[lang] = {
+      "post.href": postPath(lang, post.slug),
+      "post.title": Bun.escapeHTML(locale.title),
+      "post.htmlTitle": locale.htmlTitle,
+      "post.description": Bun.escapeHTML(locale.description),
+      "post.date": post.date,
+      "post.dateFormatted": date,
+      "post.cardImage": cover ? `<img class="blog-card-img" src="${cover}" alt="" loading="lazy" decoding="async">` : "",
+      "post.cover": cover ? `<img class="blog-article-cover" src="${cover}" alt="${Bun.escapeHTML(locale.title)}">` : "",
+      "post.ogImage": SITE + (cover || "/assets/logos/boquila-logo-green.svg"),
+      "post.ogUrl": SITE + postPath(lang, post.slug),
+      "post.body": articleHTML(body, post),
+    };
+  }
+}
+
+rmSync("dist", { recursive: true, force: true });
+mkdirSync("dist", { recursive: true });
 
 for (const page of PAGES) {
   const tpl = read(`site/pages/${page}.html`);
@@ -156,7 +192,7 @@ for (const page of PAGES) {
   for (const lang of LANGS) {
     const depth = lang === "en" ? 0 : 1;
     const vars = { ...dict(shared, pageStrings, lang), ...pathVars(page, lang, depth) };
-    if (page === "blog") vars.postsSuffix = lang === "en" ? "" : "." + lang;
+    if (page === "blog") vars.cards = posts.map(post => render(cardTpl, post.pages[lang])).join("\n");
     vars.header = render(headerTpl, vars);
     vars.footer = render(footerTpl, vars);
     const out = render(tpl, vars);
@@ -166,16 +202,16 @@ for (const page of PAGES) {
   }
 }
 
-// Blog: per-language card lists for the runtime fetch.
+// Retain the localized JSON feeds alongside the static blog index.
 mkdirSync("dist/blog", { recursive: true });
 for (const lang of LANGS) {
   const cards = posts.map((p) => {
-    const i = (p.i18n && p.i18n[lang]) || {};
-  return {
-    slug: p.slug,
-    href: postPath(lang, p.slug),
-    title: i.title || p.title,
-      description: i.description || p.description,
+    const locale = p.i18n[lang];
+    return {
+      slug: p.slug,
+      href: postPath(lang, p.slug),
+      title: locale.title,
+      description: locale.description,
       date: p.date,
       thumbnail: p.thumbnail,
     };
@@ -184,24 +220,17 @@ for (const lang of LANGS) {
   writeFileSync(`dist/blog/${name}`, JSON.stringify(cards, null, 2) + "\n");
 }
 
-// Blog posts: one page per entry and language, body rendered from blog/<slug>/body.html + body.json.
-const postTpl = read("site/pages/post.html");
 for (const post of posts) {
-  const bodyTpl = read(`blog/${post.slug}/body.html`);
-  const bodyStrings = bodyStringsByPost.get(post.slug);
+  for (const asset of post.assets) {
+    const file = join("blog", post.slug, asset);
+    mkdirSync(join("dist", dirname(file)), { recursive: true });
+    copyFileSync(file, join("dist", file));
+  }
   for (const lang of LANGS) {
-    const i = (post.i18n && post.i18n[lang]) || {};
     const vars = {
-      ...dict(shared, {}, lang),
+      ...dict(shared, pageStringsByPage.get("blog"), lang),
       ...postPathVars(post.slug, lang),
-      "post.slug": post.slug,
-      "post.title": i.title || post.title,
-      "post.htmlTitle": i.htmlTitle || i.title || post.htmlTitle || post.title,
-      "post.description": i.description || post.description,
-      "post.keywords": post.keywords || "",
-      "post.dateFormatted": new Intl.DateTimeFormat(lang, { year: "numeric", month: "long", day: "numeric" }).format(new Date(post.date + "T00:00:00")),
-      "post.ogUrl": `${SITE}${postPath(lang, post.slug)}`,
-      "post.body": render(bodyTpl, dict(shared, bodyStrings, lang)),
+      ...post.pages[lang],
     };
     vars.header = render(headerTpl, vars);
     vars.footer = render(footerTpl, vars);
@@ -237,13 +266,12 @@ writeFileSync("dist/nav.js", minifyJs(read("nav.js")));
 
 // Static files copied as-is (api/ is served untouched).
 copyFileSync("CNAME", "dist/CNAME");
-const copyDir = (src, dest, skip = (f) => false) => {
+const copyDir = (src, dest) => {
   mkdirSync(dest, { recursive: true });
   for (const entry of readdirSync(src)) {
-    if (skip(entry)) continue;
     const s = join(src, entry);
     const d = join(dest, entry);
-    if (statSync(s).isDirectory()) copyDir(s, d, skip);
+    if (statSync(s).isDirectory()) copyDir(s, d);
     else copyFileSync(s, d);
   }
 };
@@ -275,7 +303,5 @@ const copyAssets = async (src, dest) => {
   }
 };
 await copyAssets("assets", "dist/assets");
-// Copy blog assets; skip body templates and posts.json, which the generator writes itself.
-copyDir("blog", "dist/blog", (f) => f.startsWith("body") || f === "posts.json");
 
 console.log(`Built ${PAGES.length * LANGS.length} pages + ${posts.length * LANGS.length} blog post(s) into dist/`);

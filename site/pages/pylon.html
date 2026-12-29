@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{title}}">
+    <meta property="og:description" content="{{description}}">
+    <meta property="og:image" content="https://boquila.org/assets/pylon/mounted.webp">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link href="{{r}}assets/favicon.png" rel="icon">
+    <link rel="stylesheet" href="{{r}}styles.css">
+    <link rel="preload" href="{{r}}assets/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+
+{{header}}
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-box">
+                    <h1 class="product-logo"><img src="{{r}}assets/logos/pylon.svg" alt="{{nav.pylon}}" width="139" height="44"></h1>
+                    <p>{{description}}</p>
+                    <a class="btn-link" href="{{r}}assets/pylon/Pylon.pdf" type="application/pdf" hreflang="en">{{guide}}</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section product-overview" aria-labelledby="overview-title">
+            <div class="container">
+                <div class="product-overview-grid">
+                    <div class="product-overview-copy">
+                        <h2 class="product-overview-title" id="overview-title">{{overview.title}}</h2>
+                        <ul class="feature-list">
+                            <li>
+                                <svg aria-hidden="true"><use href="{{r}}assets/icons.svg#icon-tree"></use></svg>
+                                <span>{{mount}}</span>
+                            </li>
+                            <li>
+                                <svg aria-hidden="true"><use href="{{r}}assets/icons.svg#icon-bolt"></use></svg>
+                                <span>{{power}}</span>
+                            </li>
+                            <li>
+                                <svg aria-hidden="true"><use href="{{r}}assets/icons.svg#icon-microchip"></use></svg>
+                                <span>{{storage}}</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="product-preview">
+                        <img src="{{r}}assets/pylon/mounted.webp" alt="{{img.alt}}" width="1920" height="1080" decoding="async">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+{{footer}}
+
+</body>
+</html>
