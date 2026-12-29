@@ -26,7 +26,7 @@
     const slides = cues.map((cue, i) => {
       const option = steps.options[i];
       const slide = document.createElement("div");
-      const title = document.createElement("h3");
+      const title = document.createElement("h2");
       const copy = document.createElement("p");
       title.textContent = option.text;
       copy.textContent = cue.text;

@@ -10,14 +10,14 @@
 }
 .assembly [hidden] { display: none }
 .assembly .container { max-width: 1180px }
-.assembly h2, .assembly h3 {
-  margin: 0;
+.assembly h2 {
+  margin: 14px 0;
+  font-size: clamp(32px, 3vw, 46px);
   line-height: 1.04;
   font-weight: 620;
   letter-spacing: -.035em;
   text-wrap: balance;
 }
-.assembly h2 { font-size: clamp(34px, 3.8vw, 60px) }
 .assembly button, .assembly select {
   font: inherit;
   color: inherit;
@@ -36,23 +36,11 @@
 .assembly button:disabled { opacity: .35; cursor: default }
 .assembly select { background: white; font-weight: 550; padding-inline: 8px }
 .assembly :focus-visible { outline: 3px solid var(--forest); outline-offset: 3px }
-.assembly-head, .assembly-modes, .assembly-jump, .assembly-scrub {
+.assembly-jump, .assembly-scrub {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.assembly-head { justify-content: space-between; margin-bottom: 22px }
-.assembly-modes {
-  padding: 4px;
-  background: #e2e8de;
-  border-radius: 32px;
-  gap: 0;
-  font-weight: 550;
-  flex-shrink: 0;
-}
-.assembly-modes > * { padding: 9px 16px; border-radius: 28px; line-height: 1.5 }
-.assembly-modes span { color: white; background: var(--ink) }
-.assembly-modes a:hover { background: white }
 .assembly-player { display: grid; grid-template-columns: 52% 42%; gap: 6%; align-items: center }
 .assembly-screen { position: relative; grid-column: 1 / -1 }
 .assembly-player.ready .assembly-screen { grid-column: 1; cursor: pointer }
@@ -86,7 +74,6 @@
 .assembly-instructions .current { visibility: visible }
 .assembly-counter, .assembly-time { font: 600 12px/1.4 Consolas, monospace }
 .assembly-counter { text-transform: uppercase; letter-spacing: .08em; color: var(--forest) }
-.assembly h3 { font-size: clamp(32px, 3vw, 46px); margin-block: 14px }
 .assembly-step p {
   color: var(--muted);
   line-height: 1.4;
@@ -110,15 +97,11 @@
 [dir="rtl"] .assembly-jump button { transform: scaleX(-1) }
 .assembly-note { color: var(--muted); margin: 26px auto 0; max-width: 80ch }
 @media (max-width: 800px) {
-  .assembly-head { flex-direction: column; gap: 14px; margin-bottom: 12px; text-align: center }
-  .assembly h2 { font-size: clamp(27px, 7vw, 36px) }
-  .assembly-modes { max-width: 100%; font-size: 15px }
-  .assembly-modes > * { padding-inline: 12px }
   .assembly-player { grid-template-columns: 100%; gap: 0; max-width: 520px; margin: auto }
   .assembly video { width: min(100%, 38dvh); border-radius: 14px }
   .assembly .assembly-play { width: 54px; height: 54px; font-size: 21px }
   .assembly-step { padding: 14px 0 0 }
-  .assembly h3 { font-size: 26px; margin-block: 5px }
+  .assembly h2 { font-size: 26px; margin-block: 5px }
   .assembly-step p { font-size: 17px }
   .assembly-step a { margin-top: 6px; font-size: 15px }
   .assembly-scrub { gap: 5px; border: 0; padding-block: 10px }
@@ -128,5 +111,4 @@
   .assembly-scrub { display: grid; grid-template-columns: auto 1fr auto auto }
   .assembly-scrub input { grid-area: 1 / 1 / 2 / -1; width: 100%; margin: 0 }
   .assembly-time { text-align: center }
-  .assembly-modes > * { padding-inline: 8px; font-size: 14px }
 }
