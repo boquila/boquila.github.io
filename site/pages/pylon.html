@@ -20,13 +20,19 @@
 
 {{header}}
 
-    <main>
+    <main class="pylon">
         <section class="hero">
             <div class="container">
                 <div class="hero-box">
                     <h1 class="product-logo"><img src="{{r}}assets/logos/pylon.svg" alt="{{nav.pylon}}" width="139" height="44"></h1>
                     <p>{{description}}</p>
-                    <a class="btn-link" href="{{r}}assets/pylon/Pylon.pdf" type="application/pdf" hreflang="en">{{guide}}</a>
+                    <div class="pylon-actions">
+                        <a class="btn-link btn-primary" href="#assembly">
+                            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l12-7z"/></svg>
+                            {{assembly.watch}}
+                        </a>
+                        <a class="btn-link" href="{{r}}assets/pylon/Pylon.pdf" type="application/pdf" hreflang="en">{{guide}}</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -58,27 +64,31 @@
             </div>
         </section>
 
-        <section class="section assembly" id="assembly" aria-label="{{video.title}}">
+        <section class="section assembly" aria-labelledby="assembly-title">
             <div class="container">
-                <div class="assembly-player">
-                    <div class="assembly-screen">
-                        <video controls playsinline muted preload="none" width="1080" height="1080"
-                               poster="{{r}}assets/pylon/assembly.webp" src="{{r}}assets/pylon/assembly.mp4"
-                               aria-label="{{video.title}}">
-                            <track kind="captions" src="{{r}}assets/pylon/assembly.{{lang}}.vtt" srclang="{{lang}}" default>
-                            <a href="{{r}}assets/pylon/assembly.mp4">{{video.title}}</a>
-                        </video>
-                        <button class="assembly-play" aria-label="{{player.play}}" hidden>▶</button>
+                <div class="product-overview-grid assembly-player">
+                    <div class="assembly-intro">
+                        <h2 class="product-overview-title" id="assembly-title">{{video.title}}</h2>
+                        <p>{{assembly.note}}</p>
                     </div>
-                    <div class="assembly-panel" hidden>
-                        <div class="assembly-step">
-                            <div class="assembly-counter">{{assembly.mode}} / <bdi dir="ltr"></bdi></div>
-                            <div class="assembly-instructions" id="assembly-instructions"></div>
-                            <a href="{{r}}assets/pylon/Pylon.pdf" hreflang="en" target="_blank" rel="noopener" title="{{guide}}">{{assembly.read}} ↗</a>
+                    <div class="assembly-media" id="assembly">
+                        <div class="assembly-screen product-preview">
+                            <video controls playsinline muted preload="none" width="1080" height="1080"
+                                   poster="{{r}}assets/pylon/assembly.webp" src="{{r}}assets/pylon/assembly.mp4"
+                                   aria-labelledby="assembly-title">
+                                <track kind="captions" src="{{r}}assets/pylon/assembly.{{lang}}.vtt" srclang="{{lang}}" default>
+                                <a href="{{r}}assets/pylon/assembly.mp4">{{video.title}}</a>
+                            </video>
+                            <button class="assembly-play btn-primary" aria-label="{{player.play}}" hidden>
+                                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l12-7z"/></svg>
+                            </button>
                         </div>
-                        <div class="assembly-scrub" dir="ltr">
-                            <button class="assembly-toggle" aria-label="{{player.play}}" data-pause="{{player.pause}}">▶</button>
-                            <input type="range" min="0" max="45" step="0.01" value="0" aria-label="{{player.seek}}">
+                        <div class="assembly-scrub" dir="ltr" hidden>
+                            <button class="assembly-toggle btn-primary" aria-label="{{player.play}}" data-pause="{{player.pause}}">
+                                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l12-7z"/></svg>
+                                <svg viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M2 1h4v14H2zm8 0h4v14h-4z"/></svg>
+                            </button>
+                            <input type="range" min="0" max="45" step="0.1" value="0" aria-label="{{player.seek}}">
                             <span class="assembly-time"></span>
                             <select aria-label="{{player.speed}}" title="{{player.speed}}">
                                 <option value="0.5">0.5×</option>
@@ -86,10 +96,21 @@
                                 <option value="1.5">1.5×</option>
                                 <option value="2">2×</option>
                             </select>
-                            <button class="assembly-replay" aria-label="{{player.replay}}" title="{{player.replay}}">↺</button>
+                            <button class="assembly-replay" aria-label="{{player.replay}}" title="{{player.replay}}">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 3v7h7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="assembly-panel" hidden>
+                        <div class="assembly-step">
+                            <div class="assembly-counter">{{assembly.step}} <bdi dir="ltr"></bdi></div>
+                            <div class="assembly-instructions" id="assembly-instructions"></div>
+                            <a href="{{r}}assets/pylon/Pylon.pdf" hreflang="en" target="_blank" rel="noopener" title="{{guide}}">{{assembly.read}} <span aria-hidden="true">↗</span></a>
                         </div>
                         <div class="assembly-jump">
-                            <button aria-label="{{player.prev}}" disabled>←</button>
+                            <button aria-label="{{player.prev}}" disabled>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+                            </button>
                             <select aria-label="{{player.jump}}">
                                 <option data-page="8">{{shot.cover}}</option>
                                 <option data-page="10">{{shot.vent}}</option>
@@ -102,18 +123,19 @@
                                 <option data-page="15">{{shot.silica}}</option>
                                 <option data-page="15">{{shot.lower}}</option>
                                 <option data-page="15">{{shot.turn}}</option>
-                                <option data-page="16">{{shot.seam}}</option>
+                                <option data-page="15">{{shot.seam}}</option>
                                 <option data-page="17">{{shot.straps}}</option>
                                 <option data-page="17">{{shot.tree}}</option>
                                 <option data-page="17">{{shot.wrap}}</option>
                                 <option data-page="17">{{shot.tighten}}</option>
                                 <option data-page="17">{{shot.check}}</option>
                             </select>
-                            <button aria-label="{{player.next}}">→</button>
+                            <button aria-label="{{player.next}}">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+                            </button>
                         </div>
                     </div>
                 </div>
-                <p class="assembly-note">{{assembly.note}}</p>
             </div>
         </section>
         <script src="{{r}}assets/pylon/player.js" defer></script>

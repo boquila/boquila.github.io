@@ -23,13 +23,14 @@
 
     // Stack the steps in one grid cell to reserve space for the longest translation.
     const instructions = find(".assembly-instructions");
+    const lineBreak = /^(ja|zh)$/.test(captions.srclang) ? "" : " ";
     const slides = cues.map((cue, i) => {
       const option = steps.options[i];
       const slide = document.createElement("div");
-      const title = document.createElement("h2");
+      const title = document.createElement("h3");
       const copy = document.createElement("p");
       title.textContent = option.text;
-      copy.textContent = cue.text;
+      copy.textContent = cue.text.replaceAll("\n", lineBreak);
       slide.append(title, copy);
       instructions.append(slide);
       option.text = number(i + 1) + "  " + option.text;
@@ -58,30 +59,36 @@
     }
 
     function controls() {
-      toggle.textContent = video.paused ? "▶" : "Ⅱ";
+      toggle.firstElementChild.toggleAttribute("hidden", !video.paused);
+      toggle.lastElementChild.toggleAttribute("hidden", video.paused);
       toggle.setAttribute("aria-label", video.paused ? overlay.getAttribute("aria-label") : toggle.dataset.pause);
+      instructions.setAttribute("aria-live", video.paused ? "polite" : "off");
+      if (!video.paused && document.activeElement === overlay) toggle.focus({ preventScroll: true });
       overlay.hidden = !video.paused || video.currentTime > 0;
     }
     function play() {
       video.play().catch(controls);
     }
-    function jump(index) {
-      video.currentTime = cues[index].startTime;
-      update();
-      play();
-    }
-
-    find(".assembly-screen").onclick = toggle.onclick = () => video.paused ? play() : video.pause();
-    find(".assembly-replay").onclick = () => jump(0);
-    find(".assembly-scrub select").onchange = event => { video.playbackRate = Number(event.target.value); };
-    previous.onclick = () => jump(active - 1);
-    next.onclick = () => jump(active + 1);
-    steps.onchange = () => jump(steps.selectedIndex);
-    seek.oninput = () => {
-      video.pause();
-      video.currentTime = Number(seek.value);
+    function seekTo(time) {
+      // A seek before first play needs metadata to replace the poster with a frame.
+      if (video.preload === "none") video.preload = "metadata";
+      video.currentTime = time;
       update();
       controls();
+    }
+
+    document.querySelector('.pylon-actions a[href="#assembly"]').onclick = event => {
+      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) play();
+    };
+    find(".assembly-screen").onclick = toggle.onclick = () => video.paused ? play() : video.pause();
+    find(".assembly-replay").onclick = () => { seekTo(0); play(); };
+    find(".assembly-scrub select").onchange = event => { video.playbackRate = Number(event.target.value); };
+    previous.onclick = () => seekTo(cues[active - 1].startTime);
+    next.onclick = () => seekTo(cues[active + 1].startTime);
+    steps.onchange = () => seekTo(cues[steps.selectedIndex].startTime);
+    seek.oninput = () => {
+      video.pause();
+      seekTo(Number(seek.value));
     };
     video.onplay = video.onpause = controls;
     video.ontimeupdate = captions.track.oncuechange = update;
@@ -90,6 +97,7 @@
     controls();
     video.controls = false;
     player.classList.add("ready");
+    find(".assembly-scrub").hidden = false;
     panel.hidden = false;
   }
 

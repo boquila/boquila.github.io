@@ -45,3 +45,5 @@ Don't make changes that I didn't ask, unless it's obvious it needs to change.
 Reuse CSS a lot, only inline CSS if it's obvious that it will ONLY go there or if it's an asset.
 
 I use Bun
+
+At the end of each task that changes the repository, run `bun build.js` to validate localization and build the site, then run `bun test` and `bun tests.js` locally. If all checks pass, commit the task's changes and push the current branch to its upstream. If any check fails, fix the issue and rerun the checks before pushing. If a failure remains unresolved, report it and leave the changes unpushed.

@@ -684,13 +684,13 @@ padding-bottom:0
 .product-overview .feature-list svg {
 margin-top:.15rem
 }
-.product-preview > img,
+.product-preview > :is(img,video),
 .product-preview--interactive {
 width:100%;
 border:var(--border-thick) solid var(--color-dark-gray);
 box-shadow:6px 6px 0 rgba(0,0,0,0.1)
 }
-.product-preview > img {
+.product-preview > :is(img,video) {
 display:block;
 height:auto
 }
