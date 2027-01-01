@@ -9,7 +9,7 @@ import { articleHTML, coverPath, markdownPosts } from "./blog.js";
 const LANGS = ["en", "zh", "de", "fr", "vi", "pt", "es", "ja", "ar"];
 // Right-to-left languages get dir="rtl" on <html>; everything else stays LTR.
 const RTL = new Set(["ar"]);
-const PAGES = ["index", "hub", "verse", "lab", "montgomery", "pylon", "steelix", "donate", "blog", "merch"];
+const PAGES = ["index", "hub", "verse", "lab", "montgomery", "waylon", "pylon", "steelix", "donate", "blog", "merch"];
 const SITE = "https://boquila.org";
 
 const read = (p) => readFileSync(p, "utf8");

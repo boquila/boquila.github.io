@@ -1,0 +1,60 @@
+.waylon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  margin-top: 1.5rem;
+}
+.waylon-actions .btn-link { margin: 0; text-align: center; text-wrap: balance }
+.waylon-actions button:not(.btn-primary, :hover) { color: inherit }
+.waylon .terminal-card { min-width: 0; padding: 4rem 1rem 1rem; justify-content: center }
+.waylon .terminal-card code { padding: .6rem .8rem }
+.waylon .terminal-card code span { user-select: none }
+.waylon table { table-layout: fixed }
+.waylon th, .waylon td { text-align: start; overflow-wrap: anywhere }
+.waylon td:first-child { font-family: Consolas, monospace; font-size: .9rem }
+.waylon dialog {
+  width: min(44rem, 100% - 2.5rem);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  color: var(--color-dark-gray);
+  box-shadow: 8px 8px 0 var(--color-green);
+}
+.waylon dialog::backdrop { background: rgb(0 0 0 / 55%) }
+.waylon dialog h2 { padding-inline-end: 2.5rem }
+.waylon dialog p { font-size: 1.1rem; text-wrap: pretty }
+.waylon dialog form button {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  width: 44px;
+  height: 44px;
+  font: inherit;
+  font-size: 1.8rem;
+  line-height: 1;
+  background: white;
+  color: inherit;
+  cursor: pointer;
+  border: var(--border-thick) solid;
+}
+.waylon dialog form button:hover { background: var(--color-green) }
+.spectrogram { display: block; direction: ltr; width: 100%; border: var(--border-thick) solid var(--color-dark-gray) }
+.spectrogram text { font-size: 34px; font-weight: 800; text-anchor: middle; fill: #101830 }
+.playhead { transform: translateX(-6px) }
+@media (prefers-reduced-motion: reduce) {
+  .playhead { display: none }
+}
+@media (max-width: 500px) {
+  .spectrogram .score { transform: scale(1.4) }
+}
+@media (max-width: 850px) {
+  .waylon .hero, .waylon .section { padding-block: 3rem }
+  .waylon .product-overview-grid { gap: 1.5rem }
+}
+@media (max-width: 680px) {
+  .waylon .hero-box { padding: 1.5rem }
+  .waylon .hero p { font-size: 1.25rem; line-height: 1.45; text-wrap: pretty }
+  .waylon-actions .btn-link { flex: 1 1 auto; padding-inline: .75rem }
+  .waylon .section-title { font-size: 2rem; line-height: 1.15; text-wrap: balance }
+  .waylon th, .waylon td { padding: .75rem .5rem; font-size: .9rem }
+  .waylon td:first-child { font-size: .8rem }
+  .waylon dialog h2 { font-size: 1.5rem }
+}

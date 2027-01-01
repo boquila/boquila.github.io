@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{title}}">
+    <meta property="og:description" content="{{description}}">
+    <meta property="og:image" content="https://boquila.org/assets/logos/waylon.svg">
+    <meta property="twitter:card" content="summary">
+    <meta property="twitter:title" content="{{title}}">
+    <meta property="twitter:description" content="{{description}}">
+    <meta property="twitter:image" content="https://boquila.org/assets/logos/waylon.svg">
+
+    <link href="{{r}}assets/favicon.png" rel="icon">
+    <link rel="stylesheet" href="{{r}}styles.css">
+    <link rel="stylesheet" href="{{r}}assets/waylon/waylon.css">
+    <link rel="preload" href="{{r}}assets/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+
+{{header}}
+
+    <main class="waylon">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-box">
+                    <h1 class="product-logo"><img src="{{r}}assets/logos/waylon.svg" alt="{{nav.waylon}}" width="175" height="44"></h1>
+                    <p>{{description}}</p>
+                    <div class="waylon-actions">
+                        <a href="https://github.com/boquila/waylon#quickstart" id="view-demo" class="btn-link">{{demo}}</a>
+                        <a href="https://github.com/boquila/waylon" target="_blank" rel="noopener" class="btn-link">{{github}}</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section product-overview" aria-labelledby="overview-title">
+            <div class="container">
+                <div class="product-overview-grid">
+                    <div class="product-overview-copy">
+                        <h2 class="product-overview-title" id="overview-title">{{overview.title}}</h2>
+                        <ul class="feature-list">
+                            <li>
+                                <svg aria-hidden="true"><use href="{{r}}assets/icons.svg#icon-bolt"></use></svg>
+                                <span>{{feat1}}</span>
+                            </li>
+                            <li>
+                                <svg aria-hidden="true"><use href="{{r}}assets/icons.svg#icon-microchip"></use></svg>
+                                <span>{{feat2}}</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 30 24" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 10v4m5-9v14m5-17v20m5-15v10m5-7v4"/></svg>
+                                <span>{{feat3}}</span>
+                            </li>
+                            <li>
+                                <svg aria-hidden="true"><use href="{{r}}assets/icons.svg#icon-desktop"></use></svg>
+                                <span>{{feat4}}</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="terminal-card" role="group" dir="ltr" aria-label="{{terminal.alt}}">
+                        <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <code><span aria-hidden="true">$</span> cargo install waylon --locked</code>
+                        <code><span aria-hidden="true">$</span> waylon data demo --task detect --out-dir events</code>
+                        <code><span aria-hidden="true">$</span> waylon train --architecture tiny-cnn --data events/data.yaml --epochs 60 --learning-rate 0.003 --name detector</code>
+                        <code><span aria-hidden="true">$</span> waylon predict --model runs/detector/exports/best.bpk --source events/val/002.wav --plot detection.svg</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="models-title">
+            <div class="container">
+                <h2 class="section-title" id="models-title">{{models.title}}</h2>
+                <div class="table-container">
+                    <table aria-labelledby="models-title">
+                        <thead>
+                            <tr>
+                                <th scope="col">{{th.architecture}}</th>
+                                <th scope="col">{{th.tasks}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td dir="ltr">{{models.all}}</td>
+                                <td>{{task.all}}</td>
+                            </tr>
+                            <tr>
+                                <td dir="ltr">{{models.cnn}}<br>{{models.ast}}<br>{{models.efficientnet}}</td>
+                                <td>{{task.audio}}</td>
+                            </tr>
+                            <tr>
+                                <td dir="ltr">{{models.detect}}</td>
+                                <td>{{task.detect}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <dialog class="hero-box" id="waylon-demo" aria-labelledby="demo-title">
+            <form method="dialog"><button aria-label="{{close}}">×</button></form>
+            <h2 class="product-overview-title" id="demo-title">{{demo.title}}</h2>
+            <p>{{demo.description}}</p>
+            <!-- Plot coordinates from Waylon's detection.svg for the bundled validation clip. -->
+            <svg class="spectrogram" dir="ltr" viewBox="0 0 900 340" role="img" aria-label="{{demo.alt}}">
+                <image href="{{r}}assets/waylon/spectrum.webp" width="900" height="340" preserveAspectRatio="none"/>
+                <path d="M225 0v340M450 0v340M675 0v340M0 85h900M0 170h900M0 255h900" stroke="white" opacity=".2"/>
+                <g transform="translate(268 131)" fill="#ffda67">
+                    <rect width="302" height="105" fill="none" stroke="#ffda67" stroke-width="4"/>
+                    <g class="score">
+                        <rect y="-44" width="96" height="44"/>
+                        <text x="48" y="-10">{{high.score}}</text>
+                    </g>
+                </g>
+                <g transform="translate(124 296)" fill="#55ffdf">
+                    <rect width="507" height="29" fill="none" stroke="#55ffdf" stroke-width="4"/>
+                    <g class="score">
+                        <rect y="-44" width="96" height="44"/>
+                        <text x="48" y="-10">{{low.score}}</text>
+                    </g>
+                </g>
+                <path class="playhead" d="M0 0v340" stroke="white" stroke-width="5"/>
+            </svg>
+            <audio src="{{r}}assets/waylon/002.wav" preload="none"></audio>
+            <div class="waylon-actions">
+                <button class="btn-link btn-primary" data-rate="1">{{play}}</button>
+                <button class="btn-link" data-rate="0.25">{{slow}}</button>
+            </div>
+            <p hidden role="alert">{{audio.error}}</p>
+        </dialog>
+    </main>
+    <script src="{{r}}assets/waylon/demo.js" defer></script>
+
+{{footer}}
+
+</body>
+</html>
