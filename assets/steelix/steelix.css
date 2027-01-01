@@ -1,0 +1,132 @@
+.steelix-actions, .benchmark-toolbar, .benchmark-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.steelix-actions { margin-top: 1.5rem }
+.steelix-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  margin: 0;
+}
+.steelix-actions svg { width: 1.2em; height: 1.2em; fill: currentColor }
+.steelix .feature-list a, .benchmarks a, .steelix pre a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.steelix .feature-list a:hover, .benchmarks a:hover {
+  text-decoration-color: var(--color-green);
+  text-decoration-thickness: 3px;
+}
+.steelix .terminal-card {
+  min-width: 0;
+  justify-content: center;
+  padding: 4.25rem 1.5rem 1.25rem;
+}
+.steelix pre, .steelix samp {
+  font: .9rem/1.5 Consolas, monospace;
+  margin: 0;
+}
+.steelix pre { overflow-x: auto }
+.steelix pre b, .steelix pre a, .steelix samp:last-child { color: var(--color-green) }
+.steelix samp:first-of-type {
+  position: absolute;
+  top: 13px;
+  right: 1.5rem;
+}
+.steelix samp:last-child {
+  padding-top: .75rem;
+  border-top: 1px solid rgba(255,255,255,.2);
+}
+.benchmarks .section-lead { text-wrap: balance }
+.benchmark-chart {
+  background: white;
+  border: var(--border-thick) solid var(--color-dark-gray);
+  box-shadow: 6px 6px 0 rgba(0,0,0,.1);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+.benchmark-toolbar { justify-content: space-between }
+.benchmark-legend { font-size: 1.1rem; font-weight: 700 }
+.benchmark-legend span::before {
+  content: "";
+  display: inline-block;
+  width: .8em;
+  height: .8em;
+  margin-inline-end: .45rem;
+  background: var(--color-green);
+}
+.benchmark-legend span + span::before { background: var(--color-dark-gray) }
+.benchmark-chart fieldset {
+  margin: 0;
+  padding: 0;
+  border: var(--border-thick) solid var(--color-dark-gray);
+}
+.benchmark-chart fieldset:not([hidden]) { display: flex }
+.benchmark-chart label {
+  padding: .6rem 1.3rem;
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+  flex: 1;
+}
+.benchmark-chart label:hover { background: var(--color-white-gray) }
+.benchmark-chart input:checked + label { background: var(--color-green) }
+.benchmark-chart input:focus-visible + label {
+  outline: 3px solid var(--color-dark-gray);
+  outline-offset: 3px;
+}
+.benchmark-chart p { margin: 0 }
+.benchmark-chart .benchmark-device { margin-bottom: .5rem; font-weight: 600 }
+.benchmark-chart dl { margin: 1.5rem 0 }
+.benchmark-chart dl > div {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  align-items: center;
+  gap: .25rem 1rem;
+  padding-block: .9rem;
+  border-block-start: 1px solid #ddd;
+}
+.benchmark-chart dl > div:last-child { border-block-end: 1px solid #ddd }
+.benchmark-chart dt { grid-row: span 2; font-weight: 700; font-size: 1.1rem }
+.benchmark-chart dd {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.benchmark-chart .sr-only + span { width: 100%; display: flex; align-items: center; gap: .65rem }
+.benchmark-chart .sr-only + span::before {
+  content: "";
+  width: calc((100% - 4rem) * var(--fraction, 0));
+  height: .85rem;
+  background: var(--color-green);
+}
+.benchmark-chart dd + dd [data-gpu]::before { background: var(--color-dark-gray) }
+@media (prefers-reduced-motion: no-preference) {
+  .benchmark-chart [data-gpu]::before { transition: width .25s ease }
+}
+@media (max-width: 850px) {
+  .steelix .hero, .steelix .section { padding-block: 3rem }
+  .steelix .product-overview-grid { gap: 1.5rem }
+}
+@media (max-width: 680px) {
+  .steelix .hero-box { padding: 1.5rem }
+  .steelix .hero p { font-size: 1.25rem; line-height: 1.45; text-wrap: pretty }
+  .steelix-actions { gap: .75rem }
+  .steelix-actions a { flex: 1 1 auto; padding-inline: .75rem; text-align: center; text-wrap: balance }
+  .steelix .terminal-card { padding-inline: 1rem }
+  .steelix pre { font-size: clamp(.75rem, 3.2vw, .9rem) }
+  .benchmarks .section-title { font-size: 2rem; line-height: 1.15; text-wrap: balance }
+  .benchmarks .section-lead { margin-bottom: 1.5rem; font-size: 1.1rem }
+  .benchmark-chart fieldset { width: 100% }
+  .benchmark-chart dl > div { grid-template-columns: 1fr }
+}
+@media (max-width: 345px) {
+  .steelix .terminal-card { padding-inline: .5rem }
+}

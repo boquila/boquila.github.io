@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{title}}">
+    <meta property="og:description" content="{{description}}">
+    <meta property="og:image" content="https://boquila.org/assets/logos/steelix.svg">
+    <meta name="twitter:card" content="summary">
+
+    <link href="{{r}}assets/favicon.png" rel="icon">
+    <link rel="stylesheet" href="{{r}}styles.css">
+    <link rel="stylesheet" href="{{r}}assets/steelix/steelix.css">
+    <link rel="preload" href="{{r}}assets/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+
+{{header}}
+
+    <main class="steelix">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-box">
+                    <h1 class="product-logo"><img src="{{r}}assets/logos/steelix.svg" alt="{{nav.steelix}}" width="190" height="44"></h1>
+                    <p>{{description}}</p>
+                    <div class="steelix-actions">
+                        <a class="btn-link btn-primary" href="https://github.com/boquila/steelix#quick-start">{{start}} <span aria-hidden="true">↗</span></a>
+                        <a class="btn-link" href="https://github.com/boquila/steelix">
+                            <svg aria-hidden="true"><use href="{{r}}assets/icons.svg#icon-github"></use></svg>{{github}}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section product-overview" aria-labelledby="overview-title">
+            <div class="container product-overview-grid">
+                <div class="product-overview-copy">
+                    <h2 class="product-overview-title" id="overview-title">{{overview.title}}</h2>
+                    <ul class="feature-list">
+                        <li>
+                            <svg aria-hidden="true"><use href="{{r}}assets/icons.svg#icon-desktop"></use></svg>
+                            <span>{{desktop}}</span>
+                        </li>
+                        <li>
+                            <svg aria-hidden="true"><use href="{{r}}assets/icons.svg#icon-bolt"></use></svg>
+                            <span>{{browser}}</span>
+                        </li>
+                        <li>
+                            <svg aria-hidden="true"><use href="{{r}}assets/icons.svg#icon-microchip"></use></svg>
+                            <span>{{tools}} <a href="https://github.com/boquila/steelix/releases/latest">{{download}} <span aria-hidden="true">↗</span></a></span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="terminal-card" dir="ltr" role="group" aria-label="{{example}}">
+                    <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <samp>src/main.rs</samp>
+                    <pre><b>use</b> steelix::Session;
+
+<b>fn</b> main() -&gt; steelix::Result&lt;()&gt; {
+    <b>let mut</b> model = Session::from_file(
+        <a href="https://raw.githubusercontent.com/boquila/steelix/main/tests/fixtures/linear.onnx">"linear.onnx"</a>,
+    )?;
+    <b>let</b> x = [2.0, -3.0];
+    <b>for</b> (_, y) <b>in</b> model.infer(&amp;x)? {
+        println!("{:?}", y.as_slice());
+    }
+    Ok(())
+}</pre>
+                    <samp>[-9.0, -11.0, -13.0]</samp>
+                </div>
+            </div>
+        </section>
+
+        <section class="section benchmarks" aria-labelledby="speed-title">
+            <div class="container">
+                <h2 class="section-title" id="speed-title">{{speed.title}}</h2>
+                <p class="section-lead">{{speed.lead}}</p>
+                <div class="benchmark-chart">
+                    <div class="benchmark-toolbar">
+                        <div class="benchmark-legend" aria-hidden="true">
+                            <span>{{nav.steelix}}</span>
+                            <span>{{ort}}</span>
+                        </div>
+                        <fieldset hidden>
+                            <legend class="sr-only">{{device}}</legend>
+                            <input class="sr-only" type="radio" name="device" id="cpu" value="cpu" checked>
+                            <label for="cpu">{{cpu}}</label>
+                            <input class="sr-only" type="radio" name="device" id="gpu" value="gpu">
+                            <label for="gpu">{{gpu}}</label>
+                        </fieldset>
+                    </div>
+                    <dl>
+                        <div>
+                            <dt><bdi>{{yolo}}</bdi></dt>
+                            <dd><span>{{nav.steelix}}</span><span data-gpu="747.4">198.0</span></dd>
+                            <dd><span>{{ort}}</span><span data-gpu="225.2">82.6</span></dd>
+                        </div>
+                        <div>
+                            <dt><bdi>{{species}}</bdi></dt>
+                            <dd><span>{{nav.steelix}}</span><span data-gpu="165.4">37.1</span></dd>
+                            <dd><span>{{ort}}</span><span data-gpu="91.5">27.8</span></dd>
+                        </div>
+                        <div>
+                            <dt><bdi>{{dino}}</bdi></dt>
+                            <dd><span>{{nav.steelix}}</span><span data-gpu="954.9">217.0</span></dd>
+                            <dd><span>{{ort}}</span><span data-gpu="80.3">98.4</span></dd>
+                        </div>
+                        <div>
+                            <dt><bdi>{{perch}}</bdi></dt>
+                            <dd><span>{{nav.steelix}}</span><span data-gpu="521.1">114.6</span></dd>
+                            <dd><span>{{ort}}</span><span data-gpu="141.9">45.7</span></dd>
+                        </div>
+                        <div>
+                            <dt><bdi>{{gemma}}</bdi></dt>
+                            <dd><span>{{nav.steelix}}</span><span data-gpu="386.8">110.0</span></dd>
+                            <dd><span>{{ort}}</span><span data-gpu="71">41.3</span></dd>
+                        </div>
+                    </dl>
+                    <p class="benchmark-device" aria-live="polite">
+                        <span id="cpu-info">{{cpu.info}}</span>
+                        <span id="gpu-info" hidden>{{gpu.info}}</span>
+                    </p>
+                    <p>{{accuracy}} <a href="https://github.com/boquila/steelix/blob/ef8ee91c02ff41e057d2f73ff1a5bf9f53df01f0/docs/performance-comparison.md">{{method}} <span aria-hidden="true">↗</span></a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="{{r}}assets/steelix/benchmarks.js" defer></script>
+
+{{footer}}
+
+</body>
+</html>
